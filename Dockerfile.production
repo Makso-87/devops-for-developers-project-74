@@ -1,0 +1,24 @@
+FROM node:26
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends make \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g pnpm@12.6.0 \
+    && pnpm --version
+
+WORKDIR /app
+
+# Важно для кеширования слоев. pnpm-workspace.yaml разрешает
+# сборку esbuild, без него не соберутся ассеты
+COPY app/package.json app/pnpm-lock.yaml app/pnpm-workspace.yaml ./
+
+RUN pnpm install --frozen-lockfile
+
+COPY app/. .
+
+EXPOSE 8080
+ENV NODE_ENV=production
+RUN make build
+
+CMD ["make", "start"]
