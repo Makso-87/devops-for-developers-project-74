@@ -4,5 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.production
+      labels:
+        org.opencontainers.image.revision: "${COMMIT:-unknown}"
 
     command: make test

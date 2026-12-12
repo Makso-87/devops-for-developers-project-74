@@ -20,6 +20,38 @@ git clone https://github.com/Makso-87/devops-for-developers-project-74.git
 cd devops-for-developers-project-74
 ```
 
+## Docker Hub
+#### Имя образа:
+[makso87/devops-for-developers-project-74](https://hub.docker.com/r/makso87/devops-for-developers-project-74)
+
+Узнать коммит, из которого был собран образ можно командой
+```bash
+docker buildx imagetools inspect \
+  makso87/devops-for-developers-project-74:latest \
+  --format '{{index .Image.config.Labels "org.opencontainers.image.revision"}}'
+```
+
+
+
+## Команды
+
+#### Сборка образа
+```bash
+make build
+```
+#### Запуск тестов
+```bash
+make test
+```
+#### Запуск тестов для Git Actions
+```bash
+make ci
+```
+#### Запуск проекта в режиме разработки
+```bash
+make dev
+```
+
 ## Использование
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
