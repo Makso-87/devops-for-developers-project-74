@@ -38,8 +38,6 @@ jobs:
   publish:
     runs-on: ubuntu-26.04
     needs: build
-    env:
-      COMMIT: ${{ github.event.commits }}
 
     steps:
       - name: Download Docker image
@@ -57,11 +55,13 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Set Docker Hub tags
-        run: docker tag "$REPO:latest" "$REPO:$COMMIT"
+      - name: Set COMMIT env and Docker Hub tags
+        run: |
+          echo "COMMIT=${GITHUB_SHA:0:7}" >> "$GITHUB_ENV" \
+          docker tag "$REPO:latest" "$REPO:$COMMIT"
 
       - name: Push image to the Docker Hub by latest tag
-        run: docker compose -f docker-compose.yml push app
+        run: docker push "$REPO:latest"
 
       - name: Push image to Docker Hub by last commit tag
         run: docker push "$REPO:$COMMIT"
