@@ -7,9 +7,9 @@
 Учебный проект Хекслета: https://ru.hexlet.io/programs/devops-for-developers
 Как это должно работать: https://asciinema.org/a/zVrFYtslVReMsTyqEEetdWUY5
 
-## Стек
+## Требования к системе
 
-- Инструменты
+Необходима установленная программа Docker с Compose версии 2
 
 ## Установка
 
