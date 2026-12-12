@@ -55,10 +55,11 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Set COMMIT env and Docker Hub tags
-        run: |
-          echo "COMMIT=${GITHUB_SHA:0:7}" >> "$GITHUB_ENV" \
-          docker tag "$REPO:latest" "$REPO:$COMMIT"
+      - name: Set COMMIT env
+        run: echo "COMMIT=${GITHUB_SHA:0:7}" >> "$GITHUB_ENV"
+
+      - name: Set Docker Hub tags
+        run: docker tag "$REPO:latest" "$REPO:$COMMIT"
 
       - name: Push image to the Docker Hub by latest tag
         run: docker push "$REPO:latest"
