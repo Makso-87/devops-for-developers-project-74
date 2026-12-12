@@ -1,6 +1,6 @@
 # Упаковка в Docker Compose
 
-[![hexlet-check](https://github.com/Makso-87/devops-for-developers-project-74/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Makso-87/devops-for-developers-project-74/actions)
+[![hexlet-check](https://github.com/Makso-87/devops-for-developers-project-74/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Makso-87/devops-for-developers-project-74/actions) [![CI](https://github.com/Makso-87/devops-for-developers-project-74/actions/workflows/push.yml/badge.svg)](https://github.com/Makso-87/devops-for-developers-project-74/actions/workflows/push.yml)
 
 Автоматизация развертывания и обновления локального окружения с помощью Docker Compose, Github Actions (CI), Makefile
 
