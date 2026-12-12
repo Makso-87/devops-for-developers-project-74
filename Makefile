@@ -8,4 +8,8 @@ dev:
 	docker compose up
 
 ci:
-	make test
+	@tests_exit_code=0; \
+	docker compose -p blog-test -f docker-compose.yml up --abort-on-container-exit --exit-code-from app \
+		|| tests_exit_code=$$?; \
+	docker compose -p blog-test -f docker-compose.yml down -v; \
+	exit $$tests_exit_code
