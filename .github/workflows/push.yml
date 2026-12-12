@@ -3,7 +3,7 @@ on:
   push:
 
 env:
-  REPO: makso87/devops-for-developers-project-74
+  REPO: ${{ secrets.DOCKERHUB_USERNAME }}/devops-for-developers-project-74
 
 jobs:
   test:
@@ -38,6 +38,8 @@ jobs:
   publish:
     runs-on: ubuntu-26.04
     needs: build
+    env:
+      COMMIT: ${{ github.event.commits }}
 
     steps:
       - name: Download Docker image
@@ -55,10 +57,8 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Set COMMIT env and Docker Hub tag
-        run: |
-          COMMIT=$(git rev-parse --short HEAD) \
-          docker tag "$REPO:latest" "$REPO:$COMMIT"
+      - name: Set Docker Hub tags
+        run: docker tag "$REPO:latest" "$REPO:$COMMIT"
 
       - name: Push image to the Docker Hub by latest tag
         run: docker compose -f docker-compose.yml push app
