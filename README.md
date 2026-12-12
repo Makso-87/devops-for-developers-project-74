@@ -28,7 +28,7 @@ cd devops-for-developers-project-74
 ```bash
 docker buildx imagetools inspect \
   makso87/devops-for-developers-project-74:latest \
-  --format '{{index .Image.config.Labels "org.opencontainers.image.revision"}}'
+  --format '{{index .Image.Config.Labels "org.opencontainers.image.revision"}}'
 ```
 
 
