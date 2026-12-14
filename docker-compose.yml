@@ -1,5 +1,9 @@
 services:
   app:
+    depends_on:
+      db:
+        condition: service_healthy
+
     image: makso87/devops-for-developers-project-74
     build:
       context: .
