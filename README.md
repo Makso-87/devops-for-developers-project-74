@@ -26,9 +26,7 @@ cd devops-for-developers-project-74
 
 Узнать коммит, из которого был собран образ можно командой
 ```bash
-docker buildx imagetools inspect \
-  makso87/devops-for-developers-project-74:latest \
-  --format '{{index .Image.Config.Labels "org.opencontainers.image.revision"}}'
+make get-commit
 ```
 
 
@@ -50,6 +48,14 @@ make ci
 #### Запуск проекта в режиме разработки
 ```bash
 make dev
+```
+#### Получение коммита, из которого собран последний образ.
+```bash
+make get-commit
+```
+#### Создание файла .env
+```bash
+make env
 ```
 
 ## Использование
