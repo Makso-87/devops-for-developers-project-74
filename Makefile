@@ -20,9 +20,4 @@ get-commit:
 	--format '{{index .Image.Config.Labels "org.opencontainers.image.revision"}}{{"\n"}}'
 
 env:
-	@if [ ! -f .env ]; then \
-		cp ./.env.example ./.env; \
-		echo "Файл .env успешно создан."; \
-	else \
-		echo "Файл .env уже существует."; \
-	fi
+	cp -i ./.env.example ./.env
